@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>오늘의 핫딜픽 | @jeon.820</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --primary: #0F3D2E;
+      --primary-soft: #E8F3EE;
+      --accent: #EA580C;
+      --accent-soft: #FFF1E6;
+      --kakao: #FEE500;
+      --kakao-text: #191919;
+      --text: #18181B;
+      --muted: #52525B;
+      --border: #E4E4E7;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111315;
+        --surface: #1A1D21;
+        --primary: #14533E;
+        --primary-soft: #1B332A;
+        --accent: #FB923C;
+        --accent-soft: #2E1F14;
+        --text: #F4F4F5;
+        --muted: #A1A1AA;
+        --border: #27272A;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 16px calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 6px 4px;
+    }
+
+    .brand-mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(15, 61, 46, 0.18);
+    }
+
+    .brand-info h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-info .handle {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .brand-info .desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Hero Kakao Card */
+    .hero-card {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 24px rgba(15, 61, 46, 0.16);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h2 {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-card p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-top: 6px;
+    }
+
+    .kakao-btn {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--kakao);
+      color: var(--kakao-text);
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.12s ease;
+    }
+
+    .kakao-btn:active {
+      transform: scale(0.98);
+    }
+
+    .hero-foot {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 10px;
+    }
+
+    /* Section Title */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 4px 2px 0;
+    }
+
+    .section-head h3 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .section-head span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Deal List */
+    .deals {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .deal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .deal-card:active {
+      transform: scale(0.99);
+    }
+
+    .deal-thumb {
+      width: 92px;
+      height: 92px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      object-fit: contain;
+      padding: 6px;
+      flex-shrink: 0;
+    }
+
+    .deal-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .deal-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .badge-hot {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-ship {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .badge-ship {
+        color: #6EE7B7;
+      }
+    }
+
+    .deal-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .deal-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .deal-price {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .deal-orig {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .deal-cta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 6px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .deal-cta {
+        color: #6EE7B7;
+      }
+    }
+
+    /* Channel Links */
+    .channels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .chan-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chan-btn span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Notice */
+    .notice {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="#FEE500" stroke="#FEE500" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-info">
+        <h1>오늘의 핫딜픽</h1>
+        <div class="handle">@jeon.820</div>
+        <p class="desc">생활용품 · 주방 · 가전, 가격 검증된 특가만 골라 모았습니다</p>
+      </div>
+    </header>
+
+    <section class="hero-card">
+      <div class="hero-tag">실시간 특가 알림</div>
+      <h2>놓치기 아까운 생필품 초특가,<br>카톡방에서 가장 먼저 받아보세요</h2>
+      <p>검증된 최저가·쿠폰 정보만 하루 3~5회 깔끔하게 정리해 드립니다.</p>
+      <a class="kakao-btn" href="https://open.kakao.com/o/gKdIjl1i" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#191919" aria-hidden="true">
+          <path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.73l-.95 3.53c-.08.3.26.55.52.38l4.15-2.76c.52.08 1.06.12 1.6.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+        </svg>
+        무료 핫딜방 입장하기
+      </a>
+      <div class="hero-foot">익명 참여 가능 · 알림 무음 추천 · 자유로운 입퇴장</div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h3>오늘의 추천 특가</h3>
+        <span>골드박스 및 실시간 특가 기준</span>
+      </div>
+      <div class="deals" style="margin-top: 10px;">
+        <a class="deal-card" href="https://link.coupang.com/a/js03evO5tY" target="_blank" rel="noopener noreferrer">
+          <img class="deal-thumb" src="liqui.png" alt="리큐 진한겔 하이브리드 세탁세제 2.1L 4개" />
+          <div class="deal-body">
+            <div class="deal-badges">
+              <span class="badge badge-hot">67% 할인</span>
+              <span class="badge badge-ship">무료배송</span>
+            </div>
+            <div class="deal-title">리큐 진한겔 하이브리드 드럼세탁세제 리필 2.1L × 4개 (8.4L)</div>
+            <div class="deal-price-row">
+              <span class="deal-price">11,520원</span>
+              <span class="deal-orig">35,600원</span>
+            </div>
+            <div class="deal-cta">쿠팡 특가 바로가기 →</div>
+          </div>
+        </a>
+
+        <a class="deal-card" href="https://link.coupang.com/a/jtDHym7Cqi" target="_blank" rel="noopener noreferrer">
+          <img class="deal-thumb" src="comet.png" alt="코멧 순백 3겹 롤화장지 30m 30개입" />
+          <div class="deal-body">
+            <div class="deal-badges">
+              <span class="badge badge-hot">44% 할인</span>
+              <span class="badge badge-ship">로켓배송</span>
+            </div>
+            <div class="deal-title">코멧 순백 3겹 라벤더 바닐라 롤화장지 30m × 30롤</div>
+            <div class="deal-price-row">
+              <span class="deal-price">10,990원</span>
+              <span class="deal-orig">19,900원</span>
+            </div>
+            <div class="deal-cta">쿠팡 특가 바로가기 →</div>
+          </div>
+        </a>
+
+        <a class="deal-card" href="https://link.coupang.com/a/js04Hj2ItE" target="_blank" rel="noopener noreferrer">
+          <img class="deal-thumb" src="leschatra.png" alt="르샤트라1802 초고농축 섬유유연제 피오니부케 5.7L" />
+          <div class="deal-body">
+            <div class="deal-badges">
+              <span class="badge badge-hot">45% 할인</span>
+              <span class="badge badge-ship">로켓 무료배송</span>
+            </div>
+            <div class="deal-title">르샤트라1802 초고농축 섬유유연제 피오니부케향 본품 5.7L</div>
+            <div class="deal-price-row">
+              <span class="deal-price">19,700원</span>
+              <span class="deal-orig">36,200원</span>
+            </div>
+            <div class="deal-cta">쿠팡 특가 바로가기 →</div>
+          </div>
+        </a>
+
+        <a class="deal-card" href="https://link.coupang.com/a/jtDIPoAVAi" target="_blank" rel="noopener noreferrer">
+          <img class="deal-thumb" src="duck.png" alt="다향 훈제오리 600g" />
+          <div class="deal-body">
+            <div class="deal-badges">
+              <span class="badge badge-hot">30% 할인</span>
+              <span class="badge badge-ship">로켓프레시</span>
+            </div>
+            <div class="deal-title">다향 훈제오리 슬라이스 600g 1팩</div>
+            <div class="deal-price-row">
+              <span class="deal-price">11,700원</span>
+              <span class="deal-orig">16,900원</span>
+            </div>
+            <div class="deal-cta">쿠팡 특가 바로가기 →</div>
+          </div>
+        </a>
+
+        <a class="deal-card" href="https://link.coupang.com/a/jtDJwwjwLA" target="_blank" rel="noopener noreferrer">
+          <img class="deal-thumb" src="greenfinger.png" alt="그린핑거 엠보싱 소독티슈 캡형 10개" />
+          <div class="deal-body">
+            <div class="deal-badges">
+              <span class="badge badge-hot">골드박스 특가</span>
+              <span class="badge badge-ship">로켓배송</span>
+            </div>
+            <div class="deal-title">그린핑거 엠보싱 살균 소독티슈 캡형 10개입 세트</div>
+            <div class="deal-price-row">
+              <span class="deal-price">13,960원</span>
+              <span class="deal-orig">17,900원</span>
+            </div>
+            <div class="deal-cta">쿠팡 특가 바로가기 →</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h3>공식 채널 바로가기</h3>
+      </div>
+      <div class="channels" style="margin-top: 10px;">
+        <a class="chan-btn" href="https://www.instagram.com/jeon.820/" target="_blank" rel="noopener noreferrer">
+          인스타그램
+          <span>@jeon.820</span>
+        </a>
+        <a class="chan-btn" href="https://www.threads.com/@jeon.820" target="_blank" rel="noopener noreferrer">
+          스레드
+          <span>@jeon.820</span>
+        </a>
+        <a class="chan-btn" href="https://lifepick365kr.blogspot.com/" target="_blank" rel="noopener noreferrer">
+          생활정보 블로그
+          <span>라이프픽365</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="notice">
+      • 본 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
+      • 상품 가격 및 재고, 배송 조건은 판매처 사정에 따라 실시간으로 변경될 수 있습니다.
+    </footer>
+  </main>
+</body>
+</html>
